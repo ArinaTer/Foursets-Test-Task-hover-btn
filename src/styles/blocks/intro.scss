@@ -1,0 +1,24 @@
+@use "../utils/utils" as *;
+@use "../components/components" as *;
+
+.intro {
+  width: 100%;
+  height: 10rem;
+
+  &-bg_blue {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+      linear-gradient(0deg, #038de4 0%, #00409a 100%);
+    width: 100%;
+    height: 10rem;
+    display: flex;
+    align-items: center;
+  }
+
+  &-bg_white {
+    background: $white;
+    width: 100%;
+    height: 10rem;
+    display: flex;
+    align-items: center;
+  }
+}

@@ -1,0 +1,298 @@
+@use "../utils/utils" as *;
+
+.button {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  height: 3.5rem;
+
+  // .button-search
+  &-search {
+    max-width: 3.5rem;
+    border-radius: 50%;
+    position: relative;
+    padding: 0.25rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 0.25rem;
+      border-radius: inherit;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(230, 240, 247, 0.5) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 0.25rem;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ffffff 0%, #e6f0f7 50.48%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    &:hover {
+      &::before {
+        opacity: 0;
+      }
+      &::after {
+        opacity: 1;
+      }
+
+      .button-icon {
+        svg {
+          path {
+            fill: #447aff;
+          }
+        }
+      }
+    }
+  }
+
+  // .button-sta
+  &-sta {
+    max-width: 9.25rem;
+    border-radius: 3rem;
+    padding: 0.25rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 0.25rem;
+      border-radius: inherit;
+      background: linear-gradient(
+        90deg,
+        rgba(230, 240, 247, 0.5) 0%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    &:hover {
+      .button-wrapper {
+        &::before {
+          opacity: 0;
+        }
+
+        &::after {
+          opacity: 1;
+        }
+      }
+
+      .button-icon {
+        svg {
+          path {
+            fill: #b5d7ff;
+          }
+        }
+      }
+
+      .button-text {
+        background: linear-gradient(270deg, #ffffff 0%, #a5d1ef 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+    }
+  }
+
+  // button-primary
+  &-primary {
+    border-radius: 3rem;
+    background: $white;
+    box-shadow: 0px 10px 15px 0px rgba(0, 84, 177, 0.1);
+    background-color: transparent;
+
+    &--large {
+      max-width: 21.25rem;
+    }
+
+    &--medium {
+      max-width: 17.5rem;
+      height: 3rem;
+    }
+
+    .button-wrapper {
+      width: calc(100% - 0.5rem);
+      height: calc(100% - 0.5rem);
+    }
+
+    .button-text-gradient--blue {
+      --gradient-main: #013b9a 0%, #3866f1 44.23%, #65acff 100%;
+      --gradient-overlay: #000000 0%, #7696c7 100%;
+
+      background: linear-gradient(90deg, var(--gradient-main)),
+        linear-gradient(90deg, var(--gradient-overlay));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: all 0.3s ease-in-out;
+    }
+
+    &:hover {
+      .button-text-gradient--blue {
+        --gradient-main: #65acff 0%, #3866f1 55.77%, #013b9a 100%;
+      }
+
+      .button-before_gradient {
+        left: 1rem;
+      }
+
+      .button-after_gradient {
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+  }
+
+  // .button-wrapper
+  &-wrapper {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    .button-search & {
+      background-color: rgb(255, 255, 255);
+      border-radius: 50%;
+    }
+
+    .button-sta & {
+      border-radius: 3.125rem;
+      position: relative;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgb(33, 49, 112);
+        opacity: 1;
+        transition: opacity 0.3s ease-in-out;
+        z-index: -1;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          #013b9a 0%,
+          #3866f1 44.23%,
+          #65acff 100%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+        z-index: -1;
+      }
+    }
+
+    .button-primary & {
+      background-color: rgb(255, 255, 255);
+      border-radius: 3.125rem;
+    }
+  }
+
+  // .button-icon
+  &-icon {
+    width: 100%;
+    max-width: 1rem;
+    height: 1rem;
+
+    .button-search & {
+      svg {
+        path {
+          fill: #000000;
+          transition: fill 0.3s ease-in-out;
+        }
+      }
+    }
+
+    .button-sta & {
+      svg {
+        path {
+          fill: #ffffff;
+          transition: fill 0.3s ease-in-out;
+        }
+      }
+    }
+  }
+
+  // .button-text
+  &-text {
+    color: rgb(255, 255, 255);
+    text-wrap: nowrap;
+    font-weight: 500;
+    transition: all 0.3s ease-in-out;
+  }
+
+  // .button-border_translucent
+  &-border_translucent {
+    position: absolute;
+    inset: 0;
+    background: rgba(229, 229, 229, 0.3);
+    z-index: 1;
+  }
+
+  // .button-before_gradient
+  &-before_gradient {
+    position: absolute;
+    bottom: -2.188rem;
+    left: -2.188rem;
+    transition: all 0.3s ease-in-out;
+    z-index: 2;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  // .button-after_gradient
+  &-after_gradient {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(100%);
+    transition: all 0.3s ease-in-out;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}

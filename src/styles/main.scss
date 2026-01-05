@@ -1,0 +1,14 @@
+// Vendors
+
+// Utils
+@use "./utils/utils";
+
+// Base
+@use "./base/normalize";
+@use "./base/globals";
+
+// layout
+@use "./layout/header";
+
+// Pages
+@use "./pages/home.scss";

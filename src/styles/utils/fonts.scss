@@ -1,0 +1,14 @@
+@use "../mixins/font-face" as *;
+
+
+//Red Hat Display
+@include font-face(
+  "RedHatDisplay-Medium",
+  "../assets/fonts/Red-Had-Display/RedHatDisplay-Medium",
+  500
+);
+
+// SB Sans Cond Mono
+@mixin red-hat-display-medium {
+  font-family: RedHatDisplay-Medium, sans-serif;
+}
